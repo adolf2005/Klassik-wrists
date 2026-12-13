@@ -1,0 +1,136 @@
+/* =========================================
+   Classic Wrist Watches — Shared Data
+   ========================================= */
+
+const STORE = {
+    name: 'Classic Wrist Watches',
+    location: 'Selebi Phikwe · Phase 1 · Botswana',
+    // ⚠️ Replace with your real Botswana number (267 + 8 digits, no + or 0)
+    phone: '26771234567',
+    currency: 'BWP',
+    currencySymbol: 'P'
+};
+
+const PRODUCTS = [
+    {
+        id: 1, slug: 'classic-silver-kids', name: 'Classic Silver Kids',
+        category: 'kids', price: 249.00, icon: 'fa-clock',
+        desc: 'Durable, water-resistant, easy-read dial',
+        longDesc: 'A refined first timepiece for young wearers. Brushed stainless-steel case, scratch-resistant mineral crystal, and a soft silicone strap designed for daily adventures.',
+        specs: { case: '32 mm stainless steel', water: '50 m', movement: 'Japanese quartz', strap: 'Silicone' }
+    },
+    {
+        id: 2, slug: 'sporty-blue-boys', name: 'Sporty Blue Boys',
+        category: 'boys', price: 329.00, icon: 'fa-stopwatch',
+        desc: 'Rugged chronograph, silicone strap',
+        longDesc: 'Built for motion. A bold chronograph face, tachymeter bezel and reinforced silicone strap — engineered for active lifestyles.',
+        specs: { case: '40 mm stainless steel', water: '100 m', movement: 'Chronograph quartz', strap: 'Silicone' }
+    },
+    {
+        id: 3, slug: 'rose-gold-girls', name: 'Rose Gold Girls',
+        category: 'girls', price: 299.00, icon: 'fa-clock',
+        desc: 'Elegant rose gold tone, floral dial',
+        longDesc: 'Quiet elegance. Rose-gold PVD finish, a subtle floral dial motif, and a slim profile that pairs beautifully with any outfit.',
+        specs: { case: '30 mm rose-gold PVD', water: '30 m', movement: 'Japanese quartz', strap: 'Leather' }
+    },
+    {
+        id: 4, slug: 'digital-camo-kids', name: 'Digital Camo Kids',
+        category: 'kids', price: 199.00, icon: 'fa-digital-tachograph',
+        desc: 'Shockproof, LED backlight, camo print',
+        longDesc: 'Playful and tough. Shock-resistant resin case with a digital display, LED backlight, alarm and stopwatch — built for curious young explorers.',
+        specs: { case: '38 mm resin', water: '100 m', movement: 'Digital', strap: 'Resin' }
+    },
+    {
+        id: 5, slug: 'leather-classic-boys', name: 'Leather Classic Boys',
+        category: 'boys', price: 419.00, icon: 'fa-clock',
+        desc: 'Genuine leather, minimalist design',
+        longDesc: 'Understated confidence. A genuine leather strap, slim case and clean three-hand dial — the everyday timepiece for a young gentleman.',
+        specs: { case: '38 mm stainless steel', water: '50 m', movement: 'Japanese quartz', strap: 'Genuine leather' }
+    },
+    {
+        id: 6, slug: 'butterfly-girls-watch', name: 'Butterfly Girls Watch',
+        category: 'girls', price: 379.00, icon: 'fa-clock',
+        desc: 'Butterfly charm, pastel leather strap',
+        longDesc: 'Whimsy with restraint. A delicate butterfly charm at 12 o\'clock, pastel leather strap, and a polished steel case.',
+        specs: { case: '28 mm stainless steel', water: '30 m', movement: 'Japanese quartz', strap: 'Leather' }
+    },
+    {
+        id: 7, slug: 'racing-kids-watch', name: 'Racing Kids Watch',
+        category: 'kids', price: 219.00, icon: 'fa-stopwatch',
+        desc: 'Fun racing design, easy buckle',
+        longDesc: 'Speed-inspired graphics, a bold racing dial and a quick-release buckle — built for young drivers of imagination.',
+        specs: { case: '34 mm resin', water: '50 m', movement: 'Japanese quartz', strap: 'Silicone' }
+    },
+    {
+        id: 8, slug: 'diver-boys-pro', name: 'Diver Boys Pro',
+        category: 'boys', price: 489.00, icon: 'fa-water',
+        desc: '200m water resistant, luminous hands',
+        longDesc: 'A serious tool watch for young adventurers. Unidirectional rotating bezel, screw-down crown, luminous hands and 200 m water resistance.',
+        specs: { case: '42 mm stainless steel', water: '200 m', movement: 'Automatic', strap: 'Steel bracelet' }
+    },
+    {
+        id: 9, slug: 'pearl-girls-classic', name: 'Pearl Girls Classic',
+        category: 'girls', price: 349.00, icon: 'fa-clock',
+        desc: 'Pearl dial, stainless steel mesh',
+        longDesc: 'Timeless grace. A mother-of-pearl dial with a stainless-steel mesh bracelet — a refined choice for any occasion.',
+        specs: { case: '30 mm stainless steel', water: '30 m', movement: 'Japanese quartz', strap: 'Steel mesh' }
+    }
+];
+
+/* ---------- Cart helpers (shared across pages) ---------- */
+const Cart = {
+    KEY: 'cww_cart',
+
+    get() {
+        try {
+            return JSON.parse(localStorage.getItem(this.KEY)) || [];
+        } catch { return []; }
+    },
+
+    save(cart) {
+        localStorage.setItem(this.KEY, JSON.stringify(cart));
+        // Notify other tabs / pages
+        window.dispatchEvent(new Event('cart:updated'));
+    },
+
+    add(id, name, price) {
+        const cart = this.get();
+        const existing = cart.find(i => i.id === id);
+        if (existing) existing.quantity += 1;
+        else cart.push({ id, name, price: parseFloat(price), quantity: 1 });
+        this.save(cart);
+        return cart;
+    },
+
+    remove(id) {
+        const cart = this.get().filter(i => i.id !== id);
+        this.save(cart);
+        return cart;
+    },
+
+    updateQty(id, qty) {
+        const cart = this.get();
+        const item = cart.find(i => i.id === id);
+        if (!item) return cart;
+        if (qty <= 0) return this.remove(id);
+        item.quantity = qty;
+        this.save(cart);
+        return cart;
+    },
+
+    clear() {
+        this.save([]);
+    },
+
+    totals() {
+        const cart = this.get();
+        const count = cart.reduce((s, i) => s + i.quantity, 0);
+        const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        return { count, total, cart };
+    }
+};
+
+/* ---------- Formatting ---------- */
+function formatPrice(amount) {
+    return STORE.currencySymbol + ' ' + amount.toFixed(2);
+}
