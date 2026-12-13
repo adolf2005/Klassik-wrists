@@ -60,3 +60,20 @@
 
     render();
 })();
+grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+        <a href="product.html?slug=${p.slug}" class="product-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+                 onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\\'fas ${p.icon}\\'></i>';">
+        </a>
+        <div class="product-info">
+            <span class="product-tag">${p.category}</span>
+            <a href="product.html?slug=${p.slug}"><div class="product-name">${p.name}</div></a>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-price">${formatPrice(p.price)} <small>BWP</small></div>
+            <button class="btn btn-dark btn-block" data-add="${p.id}">
+                <i class="fas fa-plus"></i> Add to Cart
+            </button>
+        </div>
+    </div>
+`).join('');
