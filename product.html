@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product · Classic Wrist Watches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="bar">
+            <a href="index.html" class="brand"><i class="fas fa-clock"></i> Classic<strong>Watches</strong></a>
+            <button class="menu-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="about.html">Heritage</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="header-cart">
+                <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="label">Cart</span><span class="cart-badge-sm" data-cart-count>0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="productDetail"></main>
+
+    <div class="cart-bar">
+        <div class="cart-summary">
+            <div class="cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-badge" data-cart-count>0</span></div>
+            <div class="cart-total" data-cart-total>P 0.00 <small>BWP</small></div>
+            <button class="clear-cart" id="clearCartBtn"><i class="fas fa-times"></i> Clear</button>
+        </div>
+        <button class="btn-wa" data-whatsapp-order><i class="fab fa-whatsapp"></i> Order via WhatsApp</button>
+    </div>
+
+    <div class="toast" id="toast">Added</div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div><div class="footer-brand">Classic<strong>Watches</strong></div><p>Heritage-inspired timepieces for the next generation. Selebi Phikwe Phase 1, Botswana.</p></div>
+            <div><h4>Explore</h4><ul><li><a href="collection.html">Collection</a></li><li><a href="about.html">Heritage</a></li><li><a href="contact.html">Contact</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+            <div><h4>Contact</h4><ul><li><i class="fas fa-map-pin" style="color:var(--gold);margin-right:6px;"></i> Phase 1, Selebi Phikwe</li><li><i class="fab fa-whatsapp" style="color:var(--gold);margin-right:6px;"></i> Order via WhatsApp</li></ul></div>
+        </div>
+        <div class="footer-bottom">© Classic Wrist Watches · Selebi Phikwe · Botswana</div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
