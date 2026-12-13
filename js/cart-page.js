@@ -10,16 +10,17 @@
     window.renderCartPage = function () {
         const { cart, total, count } = Cart.totals();
 
-        if (cart.length === 0) {
-            container.innerHTML = `
-                <div class="cart-empty">
-                    <i class="fas fa-shopping-bag"></i>
-                    <h2 style="font-weight:300; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Your cart is empty</h2>
-                    <p style="margin-bottom:24px;">Add a timepiece from the collection to get started.</p>
-                    <a href="collection.html" class="btn btn-dark">Browse Collection</a>
-                </div>`;
-            return;
-        }
+ // Inside renderCartPage(), replace the item-img block:
+const product = PRODUCTS.find(p => p.id === item.id);
+const imgMarkup = product && product.image
+    ? `<img src="${product.image}" alt="${item.name}"
+            onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=\\'fas ${product.icon}\\'></i>';" />`
+    : `<i class="fas fa-clock"></i>`;
+
+// Then use in the template:
+`<a href="product.html?slug=${product ? product.slug : ''}" class="item-img">
+    ${imgMarkup}
+</a>`
 
         const itemsHTML = cart.map(item => {
             const product = PRODUCTS.find(p => p.id === item.id);
