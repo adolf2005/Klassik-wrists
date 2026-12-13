@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage · Classic Wrist Watches</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="bar">
+            <a href="index.html" class="brand"><i class="fas fa-clock"></i> Classic<strong>Watches</strong></a>
+            <button class="menu-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="collection.html">Collection</a></li>
+                <li><a href="about.html" class="active">Heritage</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="header-cart">
+                <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="label">Cart</span><span class="cart-badge-sm" data-cart-count>0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header" data-word="Heritage">
+        <div class="eyebrow">Our Story</div>
+        <h1>Born from <span>Purpose</span></h1>
+        <p>A story of heritage, performance and care — carried forward by the people of Selebi Phikwe.</p>
+    </section>
+
+    <main class="container">
+        <div class="about-content">
+            <p class="lead">Every classic watch carries a story. Ours began in Selebi Phikwe Phase 1, with a simple belief: that a first timepiece should feel as meaningful as the moments it measures.</p>
+
+            <p>We curate heritage-inspired wristwatches for kids, boys and girls — pieces that balance durability with quiet elegance. Each watch is selected for its craftsmanship, its readability, and the way it feels on the wrist of someone just beginning to mark time.</p>
+
+            <div class="values">
+                <div class="value-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Craftsmanship</h3>
+                    <p>Japanese quartz movements, stainless steel cases, and materials chosen to last.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Durability</h3>
+                    <p>Water resistance, shock resistance, and build quality suited to daily adventure.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Care</h3>
+                    <p>Personal service from our Phase 1 store — every order confirmed directly with you.</p>
+                </div>
+            </div>
+
+            <h2>Made for <span>Moments</span></h2>
+            <p>From a child's first watch to a young adult's everyday companion, our collection is designed to grow with the people who wear it. We believe a watch is more than an accessory — it's a small, steady reminder that time is worth paying attention to.</p>
+
+            <p>Every order placed through this site is confirmed personally via WhatsApp by our team in Selebi Phikwe Phase 1. No middlemen, no automated warehouses — just a local business, a careful selection, and a handshake (or a message) to close the deal.</p>
+
+            <h2>Visit <span>Us</span></h2>
+            <p>You'll find us in Phase 1, Selebi Phikwe, Botswana. Stop by to try on a piece in person, or place an order online and we'll arrange pickup or delivery.</p>
+
+            <div style="margin-top: 2.5rem; display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="collection.html" class="btn btn-dark">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                <a href="contact.html" class="btn">Contact Us</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-bar">
+        <div class="cart-summary">
+            <div class="cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-badge" data-cart-count>0</span></div>
+            <div class="cart-total" data-cart-total>P 0.00 <small>BWP</small></div>
+            <button class="clear-cart" id="clearCartBtn"><i class="fas fa-times"></i> Clear</button>
+        </div>
+        <button class="btn-wa" data-whatsapp-order><i class="fab fa-whatsapp"></i> Order via WhatsApp</button>
+    </div>
+
+    <div class="toast" id="toast">Added</div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div><div class="footer-brand">Classic<strong>Watches</strong></div><p>Heritage-inspired timepieces for the next generation. Selebi Phikwe Phase 1, Botswana.</p></div>
+            <div><h4>Explore</h4><ul><li><a href="collection.html">Collection</a></li><li><a href="about.html">Heritage</a></li><li><a href="contact.html">Contact</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+            <div><h4>Contact</h4><ul><li><i class="fas fa-map-pin" style="color:var(--gold);margin-right:6px;"></i> Phase 1, Selebi Phikwe</li><li><i class="fab fa-whatsapp" style="color:var(--gold);margin-right:6px;"></i> Order via WhatsApp</li></ul></div>
+        </div>
+        <div class="footer-bottom">© Classic Wrist Watches · Selebi Phikwe · Botswana</div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
